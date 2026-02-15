@@ -103,7 +103,12 @@ function App() {
                 onChange={() => toggleTodo(todo.id)}
                 className="todo-checkbox"
               />
-              <span className="todo-text">{todo.text}</span>
+              <div className="todo-content">
+                <span className="todo-text">{todo.text}</span>
+                <span className="todo-date">
+                  {new Date(todo.createdAt).toLocaleDateString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}
+                </span>
+              </div>
               <button
                 onClick={() => deleteTodo(todo.id)}
                 className="delete-button"
